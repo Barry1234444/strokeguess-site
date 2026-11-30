@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>打字机 · Typewriter Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="lamp-glow"></div>
+    <div class="desk-grain"></div>
+  </div>
+
+  <main class="stage" id="stage" tabindex="0" role="application" aria-label="打字机演示">
+    <header class="brand">
+      <h1 class="brand-title">打字机</h1>
+      <p class="brand-sub">键落下，字升起 — 键盘与机械同拍</p>
+    </header>
+
+    <section class="typewriter-scene" aria-label="机械打字机">
+      <div class="typewriter" id="typewriter">
+        <div class="platen-rail">
+          <div class="strike-mark" aria-hidden="true"></div>
+          <div class="carriage" id="carriage">
+            <div class="platen"></div>
+            <div class="paper-roll">
+              <div class="paper" id="paper">
+                <div class="completed-lines" id="completedLines"></div>
+                <div class="current-line-viewport"><span class="current-line" id="currentLine"></span><span class="caret" id="caret">▮</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="typebars" id="typebars" aria-hidden="true">
+          <div class="typebar" data-slot="0"></div>
+          <div class="typebar" data-slot="1"></div>
+          <div class="typebar" data-slot="2"></div>
+          <div class="typebar" data-slot="3"></div>
+          <div class="typebar" data-slot="4"></div>
+        </div>
+        <div class="hammer" id="hammer" aria-hidden="true"></div>
+
+        <div class="body-shell">
+          <div class="badge">TYPE</div>
+          <div class="ribbon"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="keyboard-wrap" aria-label="屏幕键盘">
+      <div class="mac-keyboard" id="keyboard"></div>
+    </section>
+
+    <div class="chrome">
+      <button type="button" class="chip" id="muteBtn" aria-pressed="false" title="静音">🔊 音效</button>
+      <button type="button" class="chip ghost" id="clearBtn" title="清空纸张">清空</button>
+      <span class="hint" id="focusHint">点击此处开始打字 · Click to type</span>
+    </div>
+
+    <!-- Mobile capture: hidden input keeps soft keyboard open -->
+    <input
+      id="mobileInput"
+      class="mobile-input"
+      type="text"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-label="移动端输入"
+      inputmode="text"
+    >
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
